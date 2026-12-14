@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ساحة تحدي الروّاد ٢</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b1033;--card:#18205a;--yellow:#ffd23f;--green:#2ee59d;--red:#ff5c7a;--blue:#4cc9f0;--purple:#9b5de5;--pink:#f15bb5}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+body{font-family:'Tajawal',sans-serif;color:#fff;min-height:100vh;overflow-x:hidden;
+background:radial-gradient(circle at 20% 10%,#2a1f6b 0,transparent 40%),radial-gradient(circle at 80% 90%,#0f4c75 0,transparent 45%),var(--bg)}
+.stars{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.7;animation:tw 4s infinite alternate;
+background-image:radial-gradient(2px 2px at 20px 30px,#fff,transparent),radial-gradient(1.5px 1.5px at 120px 80px,#fff,transparent),radial-gradient(1px 1px at 200px 150px,#fff,transparent),radial-gradient(2px 2px at 300px 40px,#ffe,transparent),radial-gradient(1px 1px at 350px 200px,#fff,transparent);background-size:400px 250px}
+@keyframes tw{to{opacity:.3}}
+.wrap{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:16px}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.back{color:#fff;text-decoration:none;background:var(--card);padding:8px 14px;border-radius:999px;font-weight:700}
+.xp{background:var(--card);padding:8px 14px;border-radius:999px;font-weight:900;color:var(--yellow)}
+h1{text-align:center;font-size:clamp(26px,6vw,40px);font-weight:900;margin:6px 0}
+.sub{text-align:center;opacity:.85;margin-bottom:16px}
+.panel{position:relative;background:rgba(24,32,90,.88);border:2px solid rgba(255,255,255,.08);border-radius:22px;padding:18px;margin-bottom:16px;box-shadow:0 8px 30px rgba(0,0,0,.35)}
+.label{font-weight:700;margin-bottom:10px;font-size:18px}
+.note{color:var(--yellow);font-weight:700;margin-top:6px;min-height:1em}
+.name-in{font-family:inherit;font-size:18px;font-weight:700;padding:10px 14px;border-radius:12px;border:none;width:100%;margin:6px 0}
+.rank{display:flex;align-items:center;gap:12px}
+.rank .ri{font-size:46px}
+.rank .rt{flex:1}
+.bar{height:12px;background:rgba(255,255,255,.12);border-radius:99px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--purple));transition:width .5s}
+.small{font-size:14px;opacity:.85}
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.gcard{border:none;border-radius:20px;padding:18px 10px;color:#fff;font-family:inherit;cursor:pointer;text-align:center;transition:transform .15s;box-shadow:0 6px 16px rgba(0,0,0,.3)}
+.gcard:active{transform:scale(.95)}
+.gcard .ic{font-size:44px;display:block;margin-bottom:6px}
+.gcard b{font-size:20px;display:block;margin-bottom:4px}
+.gcard small{font-size:14px;opacity:.95}
+.g1{background:linear-gradient(135deg,#f77f00,#d62828)}
+.g2{background:linear-gradient(135deg,#ff006e,#9d0208)}
+.g3{background:linear-gradient(135deg,#2ec4b6,#06a77d)}
+.g4{background:linear-gradient(135deg,#00b4d8,#0077b6)}
+.g5{background:linear-gradient(135deg,#ff9e00,#e85d04)}
+.g6{background:linear-gradient(135deg,#9b5de5,#f15bb5)}
+.g7{background:linear-gradient(135deg,#ffbe0b,#fb5607)}
+.g8{background:linear-gradient(135deg,#495057,#212529)}
+.g9{background:linear-gradient(135deg,#3a86ff,#4361ee)}
+.g10{background:linear-gradient(135deg,#7209b7,#3a0ca3)}
+.g11{background:linear-gradient(135deg,#ff006e,#8338ec)}
+.g12{background:linear-gradient(135deg,#06d6a0,#118ab2)}
+.btn{border:none;border-radius:999px;padding:12px 22px;font-family:inherit;font-size:18px;font-weight:900;background:var(--yellow);color:var(--bg);cursor:pointer}
+.btn.alt{background:rgba(255,255,255,.15);color:#fff}
+.btn.wide{display:block;width:100%;margin-top:4px}
+.exit{position:absolute;top:12px;left:12px;background:rgba(255,255,255,.12);border:none;color:#fff;font-family:inherit;font-weight:700;padding:6px 12px;border-radius:999px;cursor:pointer;z-index:5}
+.hud{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:34px 0 8px}
+.pill{background:rgba(255,255,255,.1);padding:6px 14px;border-radius:999px;font-weight:700;font-size:17px}
+.q{font-size:clamp(36px,11vw,62px);font-weight:900;text-align:center;margin:12px 0;color:var(--yellow);text-shadow:0 4px 14px rgba(0,0,0,.4);min-height:1.2em}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.opt{border:none;border-radius:18px;padding:14px;font-family:inherit;font-size:clamp(28px,8vw,38px);font-weight:900;background:#fff;color:var(--bg);cursor:pointer;box-shadow:0 5px 0 #b8c0ff}
+.opt.ok{background:var(--green);box-shadow:0 5px 0 #149a66}
+.opt.bad{background:var(--red);color:#fff;box-shadow:0 5px 0 #b3264a;animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.target{text-align:center;font-size:20px;font-weight:700;margin:8px 0 10px}
+.target b{color:var(--yellow);font-size:32px}
+.reveal{text-align:center;min-height:1.6em;font-weight:700;font-size:18px;margin-top:12px}
+.pop{text-align:center;font-weight:900;color:var(--green);font-size:20px;min-height:1.4em;margin-top:8px}
+.tbar{height:8px;background:rgba(255,255,255,.12);border-radius:99px;overflow:hidden;margin:8px 0}
+.tbar i{display:block;height:100%;width:100%;background:var(--blue)}
+/* البرج */
+.tower{height:170px;display:flex;flex-direction:column-reverse;align-items:center;gap:3px;margin:6px 0;border-bottom:4px solid #556}
+.tower i{display:block;width:130px;height:17px;border-radius:5px}
+.tower i.new{animation:drop .35s}
+@keyframes drop{from{transform:translateY(-60px);opacity:0}}
+.tower .top{font-size:30px;line-height:1}
+.tower.wob{animation:shake .4s}
+/* الأنماط */
+.seq{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:16px 0}
+.seq span{background:#2b3590;border-radius:14px;padding:10px 12px;font-size:clamp(22px,6vw,32px);font-weight:900;min-width:58px;text-align:center}
+.seq .hole{background:var(--yellow);color:var(--bg)}
+/* صح أم خطأ */
+.tf{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+/* الذاكرة */
+.mem{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
+.mcard{aspect-ratio:1/1;min-width:0;padding:0;display:flex;align-items:center;justify-content:center;border:none;border-radius:14px;font-family:inherit;font-weight:900;font-size:clamp(16px,5vw,26px);color:#fff;background:linear-gradient(135deg,#3a47a8,#232c75);cursor:pointer}
+.mcard .front{display:none}
+.mcard.flip .front{display:block}
+.mcard.flip .bk{display:none}
+.mcard.kq.flip{background:var(--purple)}
+.mcard.ka.flip{background:var(--pink)}
+.mcard.done{background:var(--green)!important;color:var(--bg)}
+.mcard .bk{font-size:28px}
+/* آلة الحظ */
+.reels{display:flex;justify-content:center;gap:10px;margin:34px 0 12px}
+.reel{width:84px;height:92px;background:#fff;color:var(--bg);border-radius:16px;font-size:40px;font-weight:900;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 -6px 0 #cdd3ff}
+.reel.bonus{background:var(--yellow)}
+/* القنبلة */
+.bombbox{text-align:center;margin-top:30px}
+.bomb{font-size:70px;display:inline-block;animation:pulse 1s infinite}
+@keyframes pulse{50%{transform:scale(1.12)}}
+.btime{font-size:46px;font-weight:900;color:var(--yellow)}
+.btime.hot{color:var(--red);animation:shake .5s infinite}
+.wires .opt{border-right:16px solid}
+.wires .opt:nth-child(1){border-color:#ff5c7a}
+.wires .opt:nth-child(2){border-color:#4cc9f0}
+.wires .opt:nth-child(3){border-color:#ffd23f}
+.wires .opt:nth-child(4){border-color:#2ee59d}
+/* الترتيب */
+.orderg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ocard{position:relative;border:none;border-radius:18px;padding:16px 6px;font-family:inherit;font-size:clamp(20px,6vw,28px);font-weight:900;background:linear-gradient(135deg,#3a47a8,#232c75);color:#fff;cursor:pointer;box-shadow:0 5px 0 #10164a;line-height:1.5}
+.ocard.ok{background:var(--green);color:var(--bg)}
+.ocard.bad{background:var(--red);animation:shake .4s}
+.badge{position:absolute;top:6px;right:8px;background:var(--bg);color:var(--yellow);border-radius:50%;width:28px;height:28px;line-height:28px;font-size:16px}
+/* الشبكة */
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.cell{aspect-ratio:1.3/1;border:none;border-radius:14px;font-family:inherit;font-size:clamp(20px,6vw,28px);font-weight:900;background:#2b3590;color:#fff;cursor:pointer}
+.cell.ok{background:var(--green);color:var(--bg)}
+.cell.bad{background:var(--red);animation:shake .4s}
+/* لاعبان */
+.dnames{margin-top:30px}
+.half{background:rgba(255,255,255,.06);border-radius:18px;padding:10px;border:3px solid transparent;transition:opacity .2s}
+.half.p1{border-color:var(--blue)}
+.half.p2{border-color:var(--pink);transform:rotate(180deg)}
+.half .hq{text-align:center;font-size:clamp(28px,8vw,40px);font-weight:900;color:var(--yellow);margin:4px 0 8px}
+.half .hs{display:flex;justify-content:space-between;font-weight:900;font-size:17px}
+.half .opt{font-size:clamp(22px,7vw,30px);padding:10px}
+.half.lock{opacity:.4}
+.tug{display:grid;gap:8px;margin-top:30px}
+.rope{position:relative;height:110px;border-radius:14px;background:linear-gradient(rgba(241,91,181,.25) 50%,rgba(76,201,240,.25) 50%)}
+.rope::after{content:'';position:absolute;left:8%;right:8%;top:50%;border-top:2px dashed rgba(255,255,255,.5)}
+.rline{position:absolute;left:50%;top:6px;bottom:6px;width:8px;transform:translateX(-50%);background:repeating-linear-gradient(#c8a165 0 8px,#8b6b3d 8px 16px);border-radius:4px}
+#knot{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:34px;transition:top .3s;z-index:2}
+/* خريطة الإتقان */
+.map{display:grid;grid-template-columns:auto repeat(10,1fr);gap:3px;max-width:420px;margin:10px auto}
+.ml{font-weight:900;color:var(--yellow);font-size:14px;padding:0 4px;align-self:center}
+.mc{display:inline-block;min-width:20px;height:26px;line-height:26px;border-radius:6px;font-size:13px;font-weight:700;text-align:center}
+.l0{background:rgba(255,255,255,.12)}
+.l1{background:#ff8c42;color:#fff}
+.l2{background:var(--yellow);color:var(--bg)}
+.l3{background:var(--green);color:var(--bg)}
+.legend{display:flex;gap:6px;justify-content:center;align-items:center;font-size:13px;flex-wrap:wrap}
+.legend .mc{min-width:14px;height:14px}
+/* النهاية ولوحة الأبطال */
+.end{text-align:center;padding:30px 0 10px}
+.end .big{font-size:80px}
+.end h2{font-size:27px;margin:8px 0}
+.end p{font-size:19px;margin:6px 0}
+.earn{color:var(--yellow);font-weight:900;font-size:23px!important}
+.up{color:var(--green);font-weight:900}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:30px 0 12px}
+.tab{border:2px solid var(--blue);background:transparent;color:#fff;font-family:inherit;font-weight:900;font-size:15px;padding:6px 12px;border-radius:999px;cursor:pointer}
+.tab.on{background:var(--blue);color:var(--bg)}
+.brow{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:rgba(255,255,255,.07);border-radius:12px;margin:6px 0;font-weight:700;font-size:18px}
+.brow b{color:var(--yellow)}
+footer.credit{text-align:center;opacity:.75;font-size:14px;margin:6px 0 20px}
+.cf{position:fixed;top:-40px;z-index:99;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+</style>
+</head>
+<body>
+<div class="stars"></div>
+<div class="wrap">
+  <header>
+    <a class="back" href="challenge.html">→ ساحة التحدي ١</a>
+    <span class="xp">⚡ <span id="xpTop">٠</span></span>
+  </header>
+
+  <section id="menu">
+    <h1>🌌 ساحة التحدي ٢</h1>
+    <p class="sub">١٢ مغامرة جديدة… نقاطك ورتبتك تنتقل معك!</p>
+
+    <div class="panel" id="namePanel">
+      <div class="label">ما اسمك يا رائد الفضاء؟ 🧑‍🚀</div>
+      <input class="name-in" id="nameIn" maxlength="20" placeholder="اكتب اسمك هنا">
+      <button class="btn wide" onclick="saveName()">🚀 انطلق</button>
+      <p class="note" id="note"></p>
+    </div>
+
+    <div class="panel" id="rankPanel" hidden>
+      <div class="rank">
+        <span class="ri" id="rIcon"></span>
+        <div class="rt">
+          <div class="label" style="margin:0">مرحبًا <span id="pName"></span> 👋 <button onclick="editName()" style="background:none;border:none;color:#fff;cursor:pointer;font-size:16px">✏️</button></div>
+          <div>رتبتك: <b id="rName" style="color:var(--yellow)"></b></div>
+          <div class="bar"><i id="rBar"></i></div>
+          <div class="small" id="rNext"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="label">اختر مغامرتك:</div>
+      <div class="games">
+        <button class="gcard g1" onclick="startGame('tower')"><span class="ic">🧱</span><b>برج الفضاء</b><small>ابنِ أعلى برج في دقيقة</small></button>
+        <button class="gcard g2" onclick="startGame('surv')"><span class="ic">🔥</span><b>تحدي البقاء</b><small>خطأ واحد وتنتهي اللعبة!</small></button>
+        <button class="gcard g3" onclick="startGame('seq')"><span class="ic">🦘</span><b>قفزات الكنغر</b><small>أكمل نمط العد بالقفز</small></button>
+        <button class="gcard g4" onclick="startGame('det')"><span class="ic">🔍</span><b>المحقق الفضائي</b><small>اكتشف العدد المختفي</small></button>
+        <button class="gcard g5" onclick="startGame('tf')"><span class="ic">☄️</span><b>نيزك الحقيقة</b><small>صح أم خطأ؟ بسرعة!</small></button>
+        <button class="gcard g6" onclick="startGame('mem')"><span class="ic">🃏</span><b>ذاكرة النجوم</b><small>طابق السؤال مع ناتجه</small></button>
+        <button class="gcard g7" onclick="startGame('slot')"><span class="ic">🎰</span><b>آلة الحظ</b><small>اسحب الذراع وضاعف نقاطك</small></button>
+        <button class="gcard g8" onclick="startGame('bomb')"><span class="ic">💣</span><b>فك القنبلة</b><small>اقطع الأسلاك قبل الانفجار</small></button>
+        <button class="gcard g9" onclick="startGame('order')"><span class="ic">🚀</span><b>رتّب الصواريخ</b><small>من الأصغر إلى الأكبر</small></button>
+        <button class="gcard g10" onclick="startGame('ways')"><span class="ic">🌠</span><b>كم طريقة؟</b><small>جد كل العمليات لنفس الناتج</small></button>
+        <button class="gcard g11" onclick="startGame('tug')"><span class="ic">🪢</span><b>شد الحبل</b><small>لاعبان على جوال واحد</small></button>
+        <button class="gcard g12" onclick="startGame('mast')"><span class="ic">🗺️</span><b>خريطة الإتقان</b><small>تدريب ذكي يتابع تقدّمك</small></button>
+      </div>
+      <button class="btn alt wide" style="margin-top:14px" onclick="showBoard('tower')">🏆 لوحة الأبطال</button>
+    </div>
+  </section>
+
+  <section id="game" hidden>
+    <div class="panel">
+      <button class="exit" onclick="showMenu()">✖ خروج</button>
+      <div id="stage"></div>
+    </div>
+  </section>
+  <footer class="credit">إعداد: أ. مآثر الغنبوصية</footer>
+</div>
+
+<script>
+/* ================= أدوات عامة ================= */
+const AR='٠١٢٣٤٥٦٧٨٩';
+const ar=n=>String(n).replace(/\d/g,d=>AR[d]);
+const $=id=>document.getElementById(id);
+const rnd=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
+const pick=arr=>arr[Math.floor(Math.random()*arr.length)];
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const T=[6,7,8,9,10];
+function load(){try{return JSON.parse(localStorage.getItem('ruwwad_arena'))||null}catch(e){return null}}
+function save(){try{localStorage.setItem('ruwwad_arena',JSON.stringify(S))}catch(e){}}
+let S=load()||{name:'',xp:0,unlock:1,won:[],boards:{}};
+S.boards=S.boards||{};S.mast=S.mast||{};
+let gid=0,timerId=null,lastQ='';
+const alive=my=>my===gid;
+function stage(h){$('stage').innerHTML=h}
+function stopTimer(){clearInterval(timerId);timerId=null}
+function hud(items){return `<div class="hud">${items.map(([ic,id,v])=>`<span class="pill">${ic} <b id="${id}">${v}</b></span>`).join('')}</div>`}
+function countdown(my,secs,onTick,onEnd){let t=secs;onTick(t);stopTimer();
+  timerId=setInterval(()=>{if(!alive(my))return stopTimer();t--;onTick(Math.max(0,t));if(t<=0){stopTimer();onEnd()}},1000);
+  return{add:d=>{t+=d;onTick(Math.max(0,t))},get:()=>Math.max(0,t)}}
+function qTimer(my,limit,onOut){let left=limit;$('tb').style.width='100%';stopTimer();
+  timerId=setInterval(()=>{if(!alive(my))return stopTimer();left-=.1;$('tb').style.width=Math.max(0,left/limit*100)+'%';if(left<=0){stopTimer();onOut()}},100)}
+
+/* ================= الأصوات ================= */
+let ac;
+function beep(f,d,type='sine',when=0,vol=.15){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const t=ac.currentTime+when,o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+d)}catch(e){}}
+const sOk=()=>{beep(660,.12);beep(880,.18,'sine',.1)};
+const sBad=()=>beep(160,.28,'square',0,.12);
+const sWin=()=>[523,659,784,1046].forEach((f,i)=>beep(f,.22,'triangle',i*.12));
+const sLose=()=>[400,320,250].forEach((f,i)=>beep(f,.25,'triangle',i*.15));
+
+/* ================= الرتب ================= */
+const RANKS=[[0,'متدرّب فضاء','🧑‍🚀'],[60,'رائد فضاء','🚀'],[180,'قائد مركبة','🛸'],[400,'بطل المجرة','🌟'],[800,'أسطورة الفضاء','👑']];
+function rankOf(xp){let i=0;RANKS.forEach((r,j)=>{if(xp>=r[0])i=j});return i}
+function renderHud(){$('xpTop').textContent=ar(S.xp);
+  if(!S.name){$('namePanel').hidden=false;$('rankPanel').hidden=true;return}
+  $('namePanel').hidden=true;$('rankPanel').hidden=false;
+  const i=rankOf(S.xp),r=RANKS[i],n=RANKS[i+1];
+  $('pName').textContent=S.name;$('rIcon').textContent=r[2];$('rName').textContent=r[1];
+  if(n){$('rBar').style.width=((S.xp-r[0])/(n[0]-r[0])*100)+'%';$('rNext').textContent=`باقي ${ar(n[0]-S.xp)} ⚡ لتصبح ${n[1]} ${n[2]}`}
+  else{$('rBar').style.width='100%';$('rNext').textContent='وصلت إلى أعلى رتبة! 👑'}}
+function saveName(){const v=$('nameIn').value.trim();if(!v){$('note').textContent='اكتب اسمك أولًا ✍️';return}S.name=v;save();$('note').textContent='';renderHud()}
+function editName(){$('nameIn').value=S.name;S.name='';renderHud()}
+
+/* ================= الأسئلة ================= */
+function newQ(tabs=T){let a,b,k;do{a=pick(tabs);b=rnd(1,10);k=a+'x'+b}while(k===lastQ);lastQ=k;
+  return Math.random()<.5?{a,b,ans:a*b}:{a:b,b:a,ans:a*b}}
+function options(ans,a,b){const s=new Set([ans]);
+  for(const x of shuffle([ans+a,ans-a,ans+b,ans-b,ans+1,ans-1,ans+10,ans-10,(a+1)*(b-1)])){if(s.size>=4)break;if(x>0)s.add(x)}
+  while(s.size<4)s.add(ans+rnd(2,15));return shuffle([...s])}
+function renderOpts(opts,correct,cb,pre){const box=$('opts');box.innerHTML='';box.style.pointerEvents='';let lock=false;
+  opts.forEach(v=>{const b=document.createElement('button');b.className='opt';b.textContent=ar(v);
+    b.onclick=()=>{if(lock)return;lock=true;pre&&pre();const ok=v===correct;b.classList.add(ok?'ok':'bad');
+      if(!ok)[...box.children].forEach(x=>{if(x.textContent===ar(correct))x.classList.add('ok')});
+      ok?sOk():sBad();setTimeout(()=>cb(ok),ok?350:1000)};
+    box.appendChild(b)})}
+function showCorrect(correct){const box=$('opts');box.style.pointerEvents='none';
+  [...box.children].forEach(x=>{if(x.textContent===ar(correct))x.classList.add('ok')})}
+const qText=q=>`${ar(q.a)} × ${ar(q.b)} = ؟`;
+
+/* ================= ١) برج الفضاء ================= */
+const COLORS=['#ff5c7a','#ffd23f','#2ee59d','#4cc9f0','#9b5de5','#f15bb5','#f77f00'];
+function gTower(){const my=gid;let h=0;
+  stage(hud([['⏱️','t',ar(60)],['🧱','h',ar(0)]])+`<div class="tower" id="tw"></div><div class="q" id="q"></div><div class="opts" id="opts"></div>`);
+  const tw=$('tw');
+  const draw=fall=>{let s='';for(let i=Math.max(0,h-7);i<h;i++)s+=`<i style="background:${COLORS[i%7]}" class="${i===h-1&&fall?'new':''}"></i>`;
+    tw.innerHTML=s+`<span class="top">🧑‍🚀</span>`;$('h').textContent=ar(h)};
+  const next=()=>{const q=newQ();$('q').textContent=qText(q);
+    renderOpts(options(q.ans,q.a,q.b),q.ans,ok=>{if(!alive(my))return;
+      if(ok){h++;draw(true)}else if(h>0){h--;draw(false);tw.classList.add('wob');setTimeout(()=>tw.classList.remove('wob'),400)}
+      next()})};
+  draw(false);next();
+  countdown(my,60,t=>$('t').textContent=ar(t),()=>finish({key:'tower',score:h,board:true,win:h>=20,xp:h*2,
+    title:'انتهى الوقت! ⏰',msg:`بنيت برجًا من ${ar(h)} طابقًا 🏗️`,again:()=>startGame('tower')}))}
+
+/* ================= ٢) تحدي البقاء ================= */
+function gSurv(){const my=gid;let n=0,limit=10;
+  stage(hud([['🔥','n',ar(0)],['⏳','lim',ar(10)+' ث']])+`<div class="tbar"><i id="tb"></i></div><div class="q" id="q"></div><div class="opts" id="opts"></div>`);
+  const over=()=>finish({key:'surv',score:n,board:true,win:n>=20,xp:n*2,title:'انتهى التحدي!',
+    msg:`صمدت ${ar(n)} سؤالًا متتاليًا دون خطأ 🔥`,again:()=>startGame('surv')});
+  const next=()=>{const q=newQ();$('q').textContent=qText(q);$('lim').textContent=ar(Math.ceil(limit))+' ث';
+    renderOpts(options(q.ans,q.a,q.b),q.ans,ok=>{if(!alive(my))return;
+      if(ok){n++;$('n').textContent=ar(n);limit=Math.max(3,limit*.93);next()}else over()},stopTimer);
+    qTimer(my,limit,()=>{showCorrect(q.ans);sBad();setTimeout(()=>{if(alive(my))over()},1000)})};
+  next()}
+
+/* ================= ٣) قفزات الكنغر ================= */
+function gSeq(){const my=gid;let i=0,score=0;const N=10;
+  stage(hud([['❓','n',''],['⭐','sc',ar(0)]])+`<p class="target">أكمل نمط القفز 🦘</p><div class="seq" id="sq"></div><div class="opts" id="opts"></div>`);
+  const next=()=>{if(i>=N)return finish({key:'seq',score:score*10,board:true,win:score>=8,xp:score*2,title:'أحسنت يا رائد!',
+      msg:`أكملت ${ar(score)} أنماط من ${ar(N)}`,again:()=>startGame('seq')});
+    i++;$('n').textContent=ar(i)+' / '+ar(N);
+    const t=pick(T),k=rnd(1,6),hid=rnd(1,4),vals=[0,1,2,3,4].map(j=>t*(k+j)),ans=vals[hid];
+    $('sq').innerHTML=vals.map((v,j)=>`<span class="${j===hid?'hole':''}">${j===hid?'؟':ar(v)}</span>`).join('');
+    const s=new Set([ans]);for(const x of shuffle([ans+t,ans-t,ans+1,ans-1,ans+2,ans+10,ans-10])){if(s.size>=4)break;if(x>0)s.add(x)}
+    renderOpts(shuffle([...s]),ans,ok=>{if(!alive(my))return;if(ok){score++;$('sc').textContent=ar(score)}next()})};
+  next()}
+
+/* ================= ٤) المحقق الفضائي ================= */
+function gDet(){const my=gid;let i=0,score=0;const N=10;
+  stage(hud([['❓','n',''],['⭐','sc',ar(0)]])+`<p class="target">🔍 اكتشف العدد المختفي</p><div class="q" id="q"></div><div class="opts" id="opts"></div>`);
+  const next=()=>{if(i>=N)return finish({key:'det',score:score*10,board:true,win:score>=8,xp:score*2,title:'قضية محلولة! 🕵️',
+      msg:`اكتشفت ${ar(score)} أعداد مختفية من ${ar(N)}`,again:()=>startGame('det')});
+    i++;$('n').textContent=ar(i)+' / '+ar(N);
+    const q=newQ(),first=Math.random()<.5,miss=first?q.a:q.b;
+    $('q').textContent=first?`؟ × ${ar(q.b)} = ${ar(q.ans)}`:`${ar(q.a)} × ؟ = ${ar(q.ans)}`;
+    const s=new Set([miss]);for(const x of shuffle([miss+1,miss-1,miss+2,miss-2,rnd(1,10),rnd(1,10)])){if(s.size>=4)break;if(x>=1&&x<=12)s.add(x)}
+    while(s.size<4)s.add(rnd(1,12));
+    renderOpts(shuffle([...s]),miss,ok=>{if(!alive(my))return;if(ok){score++;$('sc').textContent=ar(score)}next()})};
+  next()}
+
+/* ================= ٥) نيزك الحقيقة ================= */
+function gTF(){const my=gid;let score=0,combo=0,lock=false,cur;
+  stage(hud([['⏱️','t',ar(45)],['⭐','sc',ar(0)],['🔥','cb',ar(0)]])+`<div class="q" id="q"></div>
+  <div class="tf"><button class="opt" id="yes" style="background:var(--green)">✔️ صح</button><button class="opt" id="no" style="background:var(--red);color:#fff">✖️ خطأ</button></div><p class="reveal" id="rv"></p>`);
+  const next=()=>{const q=newQ(),truth=Math.random()<.5;let shown=q.ans;
+    if(!truth)shown=pick([q.ans+q.a,q.ans-q.a,q.ans+q.b,q.ans-q.b,q.ans+1,q.ans-1].filter(x=>x>0&&x!==q.ans));
+    cur={q,truth};$('q').textContent=`${ar(q.a)} × ${ar(q.b)} = ${ar(shown)}`;$('rv').textContent='';lock=false};
+  const answer=v=>{if(lock||!alive(my))return;lock=true;const ok=v===cur.truth;
+    if(ok){combo++;score+=10+Math.min(combo-1,5)*2;sOk();$('rv').textContent='أحسنت! 🌟'}
+    else{combo=0;sBad();$('rv').textContent=`الصحيح: ${ar(cur.q.a)} × ${ar(cur.q.b)} = ${ar(cur.q.ans)}`}
+    $('sc').textContent=ar(score);$('cb').textContent=ar(combo);setTimeout(()=>{if(alive(my))next()},ok?400:1500)};
+  $('yes').onclick=()=>answer(true);$('no').onclick=()=>answer(false);next();
+  countdown(my,45,t=>$('t').textContent=ar(t),()=>finish({key:'tf',score,board:true,win:score>=150,xp:Math.round(score/5),
+    title:'انتهى الوقت! ⏰',msg:`جمعت ${ar(score)} نقطة في نيزك الحقيقة`,again:()=>startGame('tf')}))}
+
+/* ================= ٦) ذاكرة النجوم ================= */
+function gMem(){const my=gid;const pairs=[],used=new Set();let guard=0;
+  while(pairs.length<6&&guard++<500){const a=pick(T),b=rnd(2,10),p=a*b;if(!used.has(p)){used.add(p);pairs.push({a,b,p})}}
+  const cards=shuffle(pairs.flatMap((x,i)=>[{id:i,t:`${ar(x.a)}×${ar(x.b)}`,k:'q'},{id:i,t:ar(x.p),k:'a'}]));
+  let open=[],found=0,moves=0,lock=false;
+  stage(hud([['🔄','mv',ar(0)],['✅','fd',ar(0)+' / '+ar(6)]])+`<div class="mem" id="mem"></div><p class="reveal">اقلب بطاقتين: سؤال الضرب 🟣 وناتجه 🩷</p>`);
+  cards.forEach(c=>{const el=document.createElement('button');el.className='mcard k'+c.k;
+    el.innerHTML=`<span class="bk">⭐</span><span class="front">${c.t}</span>`;
+    el.onclick=()=>{if(lock||!alive(my)||el.classList.contains('flip'))return;el.classList.add('flip');beep(520,.06);open.push([el,c]);
+      if(open.length<2)return;moves++;$('mv').textContent=ar(moves);
+      const[[e1,c1],[e2,c2]]=open;open=[];
+      if(c1.id===c2.id&&c1.k!==c2.k){e1.classList.add('done');e2.classList.add('done');found++;$('fd').textContent=ar(found)+' / '+ar(6);sOk();
+        if(found===6){const score=Math.max(10,(20-moves)*10);setTimeout(()=>{if(alive(my))finish({key:'mem',score,board:true,win:moves<=12,xp:Math.round(score/10)+5,
+          title:'ذاكرة خارقة! 🧠',msg:`أنهيت اللعبة في ${ar(moves)} محاولة`,again:()=>startGame('mem')})},700)}}
+      else{lock=true;setTimeout(()=>{e1.classList.remove('flip');e2.classList.remove('flip');lock=false},900)}};
+    $('mem').appendChild(el)})}
+
+/* ================= ٧) آلة الحظ ================= */
+function gSlot(){const my=gid;let spins=0,score=0;const N=8;
+  stage(hud([['🎰','n',ar(0)+' / '+ar(N)],['⭐','sc',ar(0)]])+`<div class="reels"><div class="reel" id="r1">؟</div><div class="reel" id="r2">؟</div><div class="reel bonus" id="r3">⭐</div></div>
+  <button class="btn wide" id="spin">🎰 اسحب الذراع!</button><div class="q" id="q"></div><div class="opts" id="opts"></div><p class="reveal" id="rv">المربع الأصفر يضاعف نقاطك! ⭐</p>`);
+  const sp=$('spin');
+  const ask=(a,b,m)=>{const ans=a*b;$('q').textContent=`${ar(a)} × ${ar(b)} = ؟`;
+    renderOpts(options(ans,a,b),ans,ok=>{if(!alive(my))return;spins++;if(ok)score+=10*m;
+      $('sc').textContent=ar(score);$('n').textContent=ar(spins)+' / '+ar(N);
+      $('rv').textContent=ok?`رائع! +${ar(10*m)} ⭐`:'لا بأس، جرّب حظك مرة أخرى';
+      if(spins>=N)finish({key:'slot',score,board:true,win:score>=120,xp:Math.round(score/5),title:'انتهت الجولات! 🎰',
+        msg:`ربحت ${ar(score)} نقطة من آلة الحظ`,again:()=>startGame('slot')});
+      else{sp.disabled=false;sp.style.opacity=1;$('q').textContent='';$('opts').innerHTML=''}})};
+  sp.onclick=()=>{if(!alive(my)||sp.disabled)return;sp.disabled=true;sp.style.opacity=.4;$('q').textContent='';$('opts').innerHTML='';$('rv').textContent='';
+    const a=pick(T),b=rnd(1,10),m=pick([1,1,1,2,2,3]);let k=0;
+    const iv=setInterval(()=>{if(!alive(my))return clearInterval(iv);k++;beep(300+k*25,.04,'square',0,.05);
+      $('r1').textContent=ar(k<8?pick(T):a);$('r2').textContent=ar(k<12?rnd(1,10):b);$('r3').textContent='×'+ar(k<16?pick([1,2,3]):m);
+      if(k>=16){clearInterval(iv);ask(a,b,m)}},80)}}
+
+/* ================= ٨) فك القنبلة ================= */
+function gBomb(){const my=gid;let cut=0,over=false,timer;const N=10;
+  stage(`<div class="bombbox"><div class="bomb" id="bm">💣</div><div class="btime" id="bt">${ar(40)}</div></div>`+
+    hud([['✂️','ct',ar(0)+' / '+ar(N)]])+`<p class="reveal" style="margin:0">اقطع السلك الذي يحمل الإجابة الصحيحة! الخطأ يُنقص ٥ ثوانٍ</p>
+    <div class="q" id="q"></div><div class="opts wires" id="opts"></div>`);
+  const next=()=>{const q=newQ();$('q').textContent=qText(q);
+    renderOpts(options(q.ans,q.a,q.b),q.ans,ok=>{if(!alive(my)||over)return;
+      if(ok){cut++;$('ct').textContent=ar(cut)+' / '+ar(N);
+        if(cut>=N){over=true;const left=timer.get();stopTimer();$('bm').textContent='✅';
+          setTimeout(()=>{if(alive(my))finish({key:'bomb',score:50+left*5,board:true,win:true,xp:30,title:'أبطلت القنبلة! 🦸',
+            msg:`بقي على الانفجار ${ar(left)} ثانية فقط`,again:()=>startGame('bomb')})},700);return}}
+      else timer.add(-5);
+      next()})};
+  timer=countdown(my,40,t=>{const b=$('bt');if(!b)return;b.textContent=ar(t);b.classList.toggle('hot',t<=10);if(t>0&&t<=10)beep(900,.05,'square',0,.06)},
+    ()=>{if(over)return;over=true;$('bm').textContent='💥';
+      setTimeout(()=>{if(alive(my))finish({key:'bomb',score:0,board:true,win:false,xp:cut,title:'بوووم! 💥',
+        msg:`قطعت ${ar(cut)} أسلاك من ${ar(N)}… حاول أسرع!`,again:()=>startGame('bomb')})},800)});
+  next()}
+
+/* ================= ٩) رتّب الصواريخ ================= */
+function gOrder(){const my=gid,t0=Date.now();let r=0,mist=0;const N=6;
+  stage(hud([['🚀','n',''],['⏱️','el',ar(0)]])+`<p class="target">رتّب الصواريخ من الناتج <b>الأصغر</b> إلى <b>الأكبر</b></p><div class="orderg" id="og"></div><p class="reveal" id="rv"></p>`);
+  const round=()=>{r++;$('n').textContent=ar(r)+' / '+ar(N);$('rv').textContent='';
+    const used=new Set(),items=[];while(items.length<4){const a=pick(T),b=rnd(2,10),p=a*b;if(!used.has(p)){used.add(p);items.push({a,b,p})}}
+    const sorted=[...items].sort((x,y)=>x.p-y.p);let step=0;const g=$('og');g.innerHTML='';
+    items.forEach(it=>{const c=document.createElement('button');c.className='ocard';c.innerHTML=`🚀<br>${ar(it.a)} × ${ar(it.b)}`;
+      c.onclick=()=>{if(!alive(my)||c.classList.contains('ok'))return;
+        if(it.p===sorted[step].p){step++;c.classList.add('ok');c.innerHTML=`<b class="badge">${ar(step)}</b>${ar(it.a)} × ${ar(it.b)}<br>= ${ar(it.p)}`;sOk();
+          if(step===4){if(r>=N){const secs=Math.round((Date.now()-t0)/1000);
+              setTimeout(()=>{if(alive(my))finish({key:'order',score:Math.max(10,200-secs*2-mist*10),board:true,win:mist<=3,xp:20,
+                title:'أطلقت كل الصواريخ! 🚀',msg:`رتّبت ${ar(N)} مجموعات في ${ar(secs)} ثانية، وأخطاؤك ${ar(mist)}`,again:()=>startGame('order')})},700)}
+            else{$('rv').textContent='ممتاز! انطلقت الصواريخ 🚀';setTimeout(()=>{if(alive(my))round()},900)}}}
+        else{mist++;sBad();c.classList.add('bad');setTimeout(()=>c.classList.remove('bad'),400);
+          $('rv').textContent=`${ar(it.a)} × ${ar(it.b)} = ${ar(it.p)} ليس الأصغر الآن`}};
+      g.appendChild(c)})};
+  round();
+  timerId=setInterval(()=>{if(!alive(my))return stopTimer();$('el').textContent=ar(Math.round((Date.now()-t0)/1000))},1000)}
+
+/* ================= ١٠) كم طريقة؟ ================= */
+const WAYS=(()=>{const m={};T.forEach(a=>{for(let b=1;b<=10;b++){const p=a*b;(m[p]=m[p]||new Set()).add(`${a}×${b}`).add(`${b}×${a}`)}});
+  const r={};for(const p in m)if(m[p].size>=3)r[p]=[...m[p]];return r})();
+function gWays(){const my=gid;let score=0,left=0;const keys=Object.keys(WAYS).map(Number);
+  stage(hud([['⏱️','t',ar(45)],['⭐','sc',ar(0)]])+`<div class="target" id="tg"></div><div class="grid" id="grid"></div><div class="pop" id="pop"></div>`);
+  const round=()=>{const p=pick(keys);$('tg').innerHTML=`اضغط كل العمليات التي ناتجها <b>${ar(p)}</b>`;
+    const good=shuffle([...WAYS[p]]).slice(0,4),bad=new Set();let g=0;
+    while(bad.size<9-good.length&&g++<300){const a=pick(T),b=rnd(1,10);if(a*b!==p&&Math.abs(a*b-p)<=12)bad.add(Math.random()<.5?`${a}×${b}`:`${b}×${a}`)}
+    while(bad.size<9-good.length){const a=pick(T),b=rnd(1,10);if(a*b!==p)bad.add(`${a}×${b}`)}
+    left=good.length;const gr=$('grid');gr.innerHTML='';
+    shuffle([...good,...bad]).forEach(e=>{const[a,b]=e.split('×').map(Number);const c=document.createElement('button');c.className='cell';c.textContent=`${ar(a)}×${ar(b)}`;
+      c.onclick=()=>{if(!alive(my)||c.disabled)return;c.disabled=true;
+        if(a*b===p){c.classList.add('ok');score+=5;left--;sOk();
+          if(left===0){score+=10;$('pop').textContent='🎉 وجدتها كلها! +١٠';setTimeout(()=>{if(alive(my)){$('pop').textContent='';round()}},800)}}
+        else{c.classList.add('bad');c.textContent+=`=${ar(a*b)}`;score=Math.max(0,score-3);sBad()}
+        $('sc').textContent=ar(score)};gr.appendChild(c)})};
+  round();
+  countdown(my,45,t=>$('t').textContent=ar(t),()=>finish({key:'ways',score,board:true,win:score>=80,xp:Math.round(score/4),
+    title:'انتهى الوقت! ⏰',msg:`جمعت ${ar(score)} نقطة في صيد الطرق`,again:()=>startGame('ways')}))}
+
+/* ================= ١١) شد الحبل (لاعبان) ================= */
+function gTugSetup(){stage(`<div class="dnames"><div class="label">🔵 اللاعب الأول</div><input class="name-in" id="d1" maxlength="20" value="${esc(S.name)}">
+  <div class="label" style="margin-top:10px">🩷 اللاعب الثاني</div><input class="name-in" id="d2" maxlength="20" placeholder="اسم المنافس">
+  <p class="small" style="margin:10px 0">ضعا الجوال على الطاولة بينكما. كل إجابة صحيحة تسحب الحبل نحوك، والخطأ يجمّدك لحظة! أول من يسحب العلم إلى جهته يفوز 🚩</p>
+  <button class="btn wide" id="go">🪢 ابدأ شد الحبل</button></div>`);
+  $('go').onclick=()=>{const n1=$('d1').value.trim()||'اللاعب ١',n2=$('d2').value.trim()||'اللاعب ٢';gid++;gTug(n1,n2)}}
+function gTug(n1,n2){const my=gid,WIN=6;let pos=0,over=false;const lockT=[0,0],Q=[null,null];
+  const half=(k,n)=>`<div class="half p${k+1}" id="h${k}"><div class="hs"><span>${k?'🩷':'🔵'} ${esc(n)}</span><span>💪</span></div><div class="hq" id="q${k}"></div><div class="opts" id="o${k}"></div></div>`;
+  stage(`<div class="tug">${half(1,n2)}<div class="rope"><div class="rline"></div><span id="knot">🚩</span></div>${half(0,n1)}</div>`);
+  const draw=()=>{$('knot').style.top=(50+pos*(42/WIN))+'%'};
+  const ask=k=>{if(!alive(my)||over)return;const q=newQ();Q[k]=q;$('q'+k).textContent=`${ar(q.a)} × ${ar(q.b)}`;$('h'+k).classList.remove('lock');
+    const box=$('o'+k);box.innerHTML='';
+    options(q.ans,q.a,q.b).forEach(v=>{const b=document.createElement('button');b.className='opt';b.textContent=ar(v);b.onclick=()=>tap(k,v,b);box.appendChild(b)})};
+  const tap=(k,v,b)=>{if(over||!alive(my)||Date.now()<lockT[k])return;
+    if(v===Q[k].ans){b.classList.add('ok');sOk();lockT[k]=Date.now()+250;pos+=k?-1:1;draw();
+      if(Math.abs(pos)>=WIN){over=true;const w=pos>0?n1:n2;
+        setTimeout(()=>{if(alive(my))finish({key:'tug',score:0,board:false,win:true,xp:10,title:`🏆 ${esc(w)} سحب الحبل وفاز!`,
+          msg:'مباراة رائعة! 💪',again:()=>{gid++;gTug(n1,n2)},againTxt:'🪢 جولة جديدة'})},700);return}
+      setTimeout(()=>ask(k),250)}
+    else{b.classList.add('bad');sBad();lockT[k]=Date.now()+1200;$('h'+k).classList.add('lock');
+      [...$('o'+k).children].forEach(x=>{if(x.textContent===ar(Q[k].ans))x.classList.add('ok')});setTimeout(()=>ask(k),1200)}};
+  draw();ask(0);ask(1)}
+
+/* ================= ١٢) خريطة الإتقان ================= */
+const fKey=(a,b)=>a+'x'+b;
+function mastCount(){let c=0;T.forEach(a=>{for(let b=1;b<=10;b++)if((S.mast[fKey(a,b)]||0)>=3)c++});return c}
+function mapHTML(){let h='<div class="map">';T.forEach(a=>{h+=`<span class="ml">${ar(a)}×</span>`;
+  for(let b=1;b<=10;b++)h+=`<span class="mc l${S.mast[fKey(a,b)]||0}">${ar(b)}</span>`});return h+'</div>'}
+function gMastMenu(){const c=mastCount();
+  stage(`<div style="margin-top:34px;text-align:center"><div class="label">🗺️ خريطة إتقانك لجدول الضرب ٦–١٠</div>${mapHTML()}
+  <div class="legend"><span class="mc l0"></span>جديد <span class="mc l1"></span>بدأت <span class="mc l2"></span>اقتربت <span class="mc l3"></span>أتقنت</div>
+  <p style="font-size:20px;font-weight:900;margin:12px 0 6px">أتقنت <b style="color:var(--green)">${ar(c)}</b> من ${ar(50)} حقيقة</p>
+  <div class="bar" style="max-width:360px;margin:0 auto 14px"><i style="width:${c*2}%"></i></div>
+  <button class="btn wide" id="go">🎯 ابدأ جولة تدريب ذكية</button>
+  <p class="small" style="margin-top:8px">تركّز الجولة على الحقائق التي لم تتقنها بعد. أجب صحيحًا خلال ٥ ثوانٍ لترتفع درجة الإتقان.</p></div>`);
+  $('go').onclick=()=>{gid++;gMast()}}
+function gMast(){const my=gid;let i=0,correct=0,newM=0,t0=0,dt=0,last='';const N=15;
+  stage(hud([['❓','n',''],['✅','okc',ar(0)]])+`<div class="q" id="q"></div><div class="opts" id="opts"></div><p class="reveal" id="rv"></p>`);
+  const choose=()=>{const pool=[];T.forEach(a=>{for(let b=1;b<=10;b++){const k=fKey(a,b);if(k===last)continue;
+    const w=[6,4,2,1][S.mast[k]||0];for(let j=0;j<w;j++)pool.push([a,b])}});const f=pick(pool);last=fKey(f[0],f[1]);return f};
+  const next=()=>{if(i>=N){save();return finish({key:'mast',score:0,board:false,win:correct>=12,xp:correct*2,title:'انتهت جولة التدريب! 🎯',
+      msg:`أجبت ${ar(correct)} من ${ar(N)} صحيحًا، وأتقنت حتى الآن ${ar(mastCount())} من ٥٠ حقيقة`+(newM?` (منها ${ar(newM)} جديدة 🌟)`:''),
+      again:()=>{gid++;gMastMenu()},againTxt:'🗺️ عرض الخريطة'})}
+    i++;$('n').textContent=ar(i)+' / '+ar(N);const[a,b]=choose(),k=fKey(a,b),ans=a*b;
+    $('q').textContent=Math.random()<.5?`${ar(a)} × ${ar(b)} = ؟`:`${ar(b)} × ${ar(a)} = ؟`;t0=Date.now();
+    renderOpts(options(ans,a,b),ans,ok=>{if(!alive(my))return;const l=S.mast[k]||0;$('rv').textContent='';
+      if(ok){correct++;$('okc').textContent=ar(correct);
+        if(dt<5000){S.mast[k]=Math.min(3,l+1);if(l<3&&S.mast[k]===3){newM++;$('rv').textContent=`🌟 أتقنت ${ar(a)} × ${ar(b)}!`}}
+        else $('rv').textContent='صحيح، لكن حاول أسرع ⚡'}
+      else S.mast[k]=Math.max(0,l-2);
+      save();next()},()=>{dt=Date.now()-t0})};
+  next()}
+
+/* ================= النهاية ================= */
+function finish(o){stopTimer();gid++;const before=rankOf(S.xp);S.xp+=o.xp;const after=rankOf(S.xp);let rec=false,place=0;
+  if(o.board&&o.score>0){const b=S.boards[o.key]||[];const top=b.length?b[0].s:0;b.push({n:S.name,s:o.score});b.sort((x,y)=>y.s-x.s);
+    S.boards[o.key]=b.slice(0,5);rec=o.score>top;place=S.boards[o.key].findIndex(r=>r.s===o.score&&r.n===S.name)+1}
+  save();renderHud();
+  stage(`<div class="end"><div class="big">${o.win?'🏆':'💪'}</div><h2>${o.title}</h2><p>${o.msg}</p>
+    ${o.board&&o.score>0?`<p>النتيجة: <b style="color:var(--yellow)">${ar(o.score)}</b></p>`:''}
+    <p class="earn">+${ar(o.xp)} ⚡ نقاط خبرة</p>
+    ${rec?'<p class="up">🥇 رقم قياسي جديد في لوحة الأبطال!</p>':place?`<p class="up">دخلت لوحة الأبطال في المركز ${ar(place)} 🏅</p>`:''}
+    ${after>before?`<p class="up" style="font-size:22px">🎖️ ترقية! أصبحت ${RANKS[after][1]} ${RANKS[after][2]}</p>`:''}
+    <div class="row"><button class="btn" id="again">${o.againTxt||'🔁 العب مرة أخرى'}</button><button class="btn alt" id="home">🏠 القائمة</button></div></div>`);
+  $('again').onclick=o.again;$('home').onclick=showMenu;
+  if(o.win||after>before){sWin();confetti()}else sLose()}
+
+function confetti(){const em=['⭐','🌟','✨','🚀','🪐','🏆'];
+  for(let i=0;i<34;i++){const s=document.createElement('span');s.className='cf';s.textContent=pick(em);
+    s.style.left=Math.random()*100+'vw';s.style.fontSize=(16+Math.random()*24)+'px';s.style.animationDuration=(2+Math.random()*2)+'s';
+    document.body.appendChild(s);setTimeout(()=>s.remove(),4300)}}
+
+/* ================= لوحة الأبطال ================= */
+const BOARD_NAMES={tower:'🧱 البرج',surv:'🔥 البقاء',seq:'🦘 الكنغر',det:'🔍 المحقق',tf:'☄️ الحقيقة',mem:'🃏 الذاكرة',slot:'🎰 الحظ',bomb:'💣 القنبلة',order:'🚀 الترتيب',ways:'🌠 الطرق'};
+function showBoard(k){stopTimer();gid++;$('menu').hidden=true;$('game').hidden=false;window.scrollTo(0,0);
+  const b=S.boards[k]||[],medal=['🥇','🥈','🥉','🏅','🏅'];
+  stage(`<div class="tabs">${Object.keys(BOARD_NAMES).map(x=>`<button class="tab ${x===k?'on':''}" onclick="showBoard('${x}')">${BOARD_NAMES[x]}</button>`).join('')}</div>
+    ${b.length?b.map((r,i)=>`<div class="brow"><span>${medal[i]} ${esc(r.n)}</span><b>${ar(r.s)}</b></div>`).join(''):'<p style="text-align:center;opacity:.8;margin:20px 0">لا توجد نتائج بعد… كن أول بطل! 🚀</p>'}
+    <p class="small" style="text-align:center;margin-top:12px">تنافس مع إخوتك وأصدقائك على نفس الجهاز 💪</p>`)}
+
+/* ================= التنقل ================= */
+const GAMES={tower:gTower,surv:gSurv,seq:gSeq,det:gDet,tf:gTF,mem:gMem,slot:gSlot,bomb:gBomb,order:gOrder,ways:gWays,tug:gTugSetup,mast:gMastMenu};
+function startGame(k){if(!S.name){$('note').textContent='اكتب اسمك أولًا لتدخل الساحة ✍️';$('nameIn').focus();return}
+  stopTimer();gid++;$('menu').hidden=true;$('game').hidden=false;window.scrollTo(0,0);GAMES[k]()}
+function showMenu(){stopTimer();gid++;$('game').hidden=true;$('menu').hidden=false;renderHud()}
+$('nameIn').addEventListener('keydown',e=>{if(e.key==='Enter')saveName()});
+renderHud();
+</script>
+</body>
+</html>
