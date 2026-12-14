@@ -108,6 +108,43 @@ background:radial-gradient(circle at 30% 30%,#a68a64,#5e4b3c 60%,#3b2f2f);box-sh
 .tab.on{background:var(--blue);color:var(--bg)}
 .brow{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:rgba(255,255,255,.07);border-radius:12px;margin:6px 0;font-weight:700;font-size:18px}
 .brow b{color:var(--yellow)}
+.g5{background:linear-gradient(135deg,#ff006e,#8338ec)}
+.g6{background:linear-gradient(135deg,#ffbe0b,#fb5607)}
+.g7{background:linear-gradient(135deg,#3a86ff,#4361ee)}
+.g8{background:linear-gradient(135deg,#06d6a0,#118ab2)}
+/* لوحة القيادة */
+.screen{background:#060a24;border:2px solid var(--blue);border-radius:16px;text-align:center;font-size:44px;font-weight:900;min-height:70px;margin:6px auto 12px;max-width:260px}
+.screen.bad{border-color:var(--red);animation:shake .4s}
+.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:340px;margin:0 auto;direction:ltr}
+.key{border:none;border-radius:14px;padding:12px 0;font-family:inherit;font-size:30px;font-weight:900;background:#fff;color:var(--bg);box-shadow:0 4px 0 #b8c0ff;cursor:pointer}
+.key:active{transform:translateY(3px)}
+.key.fn{background:rgba(255,255,255,.18);color:#fff;box-shadow:none}
+/* أيهما أكبر */
+.vs{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;margin-top:10px}
+.vcard{border:none;border-radius:20px;padding:26px 6px;font-family:inherit;font-size:clamp(30px,9vw,46px);font-weight:900;background:linear-gradient(135deg,#3a47a8,#232c75);color:#fff;cursor:pointer;box-shadow:0 6px 0 #10164a}
+.vcard.ok{background:var(--green);color:var(--bg)}
+.vcard.bad{background:var(--red);animation:shake .4s}
+.vs .mid{font-size:24px;font-weight:900;color:var(--yellow)}
+.reveal{text-align:center;min-height:1.6em;font-weight:700;font-size:18px;margin-top:12px}
+/* بنغو */
+.call{text-align:center;margin-top:30px}
+.call .q{margin:4px 0}
+.bingo{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:340px;margin:10px auto 12px}
+.bcell{aspect-ratio:1;border:none;border-radius:16px;font-family:inherit;font-size:clamp(26px,8vw,36px);font-weight:900;background:#2b3590;color:#fff;cursor:pointer}
+.bcell.on{background:var(--yellow);color:var(--bg)}
+.bcell.win{background:var(--green)}
+.bcell.bad{background:var(--red);animation:shake .4s}
+/* المبارزة */
+.duel{display:grid;grid-template-rows:1fr 1fr;gap:10px;margin-top:30px}
+.half{background:rgba(255,255,255,.06);border-radius:18px;padding:10px;border:3px solid transparent;transition:opacity .2s}
+.half.p1{border-color:var(--blue)}
+.half.p2{border-color:var(--pink);transform:rotate(180deg)}
+.half .hq{text-align:center;font-size:clamp(30px,9vw,44px);font-weight:900;color:var(--yellow);margin:4px 0 8px}
+.half .hs{display:flex;justify-content:space-between;font-weight:900;font-size:17px}
+.half .opt{font-size:clamp(24px,7vw,32px);padding:10px}
+.half.lock{opacity:.4}
+.dnames{margin-top:30px}
+footer.credit{text-align:center;opacity:.75;font-size:14px;margin:6px 0 20px}
 .cf{position:fixed;top:-40px;z-index:99;pointer-events:none;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
 </style>
@@ -150,8 +187,13 @@ background:radial-gradient(circle at 30% 30%,#a68a64,#5e4b3c 60%,#3b2f2f);box-sh
         <button class="gcard g2" onclick="startGame('boss')"><span class="ic">👾</span><b>معركة الزعماء</b><small>اهزم زعيم كل كوكب لتفتح التالي</small></button>
         <button class="gcard g3" onclick="startGame('race')"><span class="ic">🏁</span><b>سباق ضد الروبوت</b><small>هل أنت أسرع من الروبوت؟</small></button>
         <button class="gcard g4" onclick="startGame('hunt')"><span class="ic">🎯</span><b>صيد المضاعفات</b><small>اصطد الأعداد قبل نهاية الوقت</small></button>
+        <button class="gcard g5" onclick="startGame('duel')"><span class="ic">🤺</span><b>مبارزة لاعبَين</b><small>تحدَّ أخاك أو صديقك على نفس الجوال</small></button>
+        <button class="gcard g6" onclick="startGame('key')"><span class="ic">🔢</span><b>لوحة القيادة</b><small>اكتب الناتج بنفسك بسرعة البرق</small></button>
+        <button class="gcard g7" onclick="startGame('cmp')"><span class="ic">⚖️</span><b>أيّهما أكبر؟</b><small>اختر الحاصل الأكبر بسرعة</small></button>
+        <button class="gcard g8" onclick="startGame('bingo')"><span class="ic">📡</span><b>بنغو الفضاء</b><small>أكمل صفًّا في بطاقتك لتفوز</small></button>
       </div>
       <button class="btn alt wide" style="margin-top:14px" onclick="showBoard('ast')">🏆 لوحة الأبطال</button>
+      <a class="btn wide" href="challenge2.html" style="margin-top:10px;text-align:center;text-decoration:none;background:linear-gradient(135deg,#ff006e,#8338ec);color:#fff">🌌 ١٢ لعبة جديدة في ساحة التحدي ٢</a>
     </div>
   </section>
 
@@ -161,6 +203,7 @@ background:radial-gradient(circle at 30% 30%,#a68a64,#5e4b3c 60%,#3b2f2f);box-sh
       <div id="stage"></div>
     </div>
   </section>
+  <footer class="credit">إعداد: أ. مآثر الغنبوصية</footer>
 </div>
 
 <script>
@@ -318,13 +361,119 @@ function gHunt(){const my=gid;let score=0,time=45,left=0;
     if(time<=0)finish({key:'hunt',score,board:true,win:score>=60,xp:Math.round(score/4),title:'انتهى الوقت! ⏰',
       msg:`اصطدت مضاعفات بقيمة ${ar(score)} نقطة`,again:()=>startGame('hunt')})},1000)}
 
+/* ================= ٥) مبارزة لاعبَين ================= */
+function gDuelSetup(){stage(`<div class="dnames"><div class="label">🔵 اللاعب الأول</div><input class="name-in" id="d1" maxlength="20" value="${esc(S.name)}">
+  <div class="label" style="margin-top:10px">🩷 اللاعب الثاني</div><input class="name-in" id="d2" maxlength="20" placeholder="اسم المنافس">
+  <p class="small" style="margin:10px 0">ضعا الجوال على الطاولة بينكما، وكل لاعب يجيب من جهته. أول من يضغط الإجابة الصحيحة يفوز بالنقطة!</p>
+  <button class="btn wide" id="go">⚔️ ابدأ المبارزة</button></div>`);
+  $('go').onclick=()=>{const n1=$('d1').value.trim()||'اللاعب ١',n2=$('d2').value.trim()||'اللاعب ٢';gid++;gDuel(n1,n2)}}
+function gDuel(n1,n2){const my=gid,WIN=10;let sc=[0,0],locked=[false,false],q,done=false;
+  const half=(k,n)=>`<div class="half p${k+1}" id="h${k}"><div class="hs"><span>${k?'🩷':'🔵'} ${esc(n)}</span><span>⭐ <b id="s${k}">${ar(0)}</b> / ${ar(WIN)}</span></div><div class="hq" id="q${k}"></div><div class="opts" id="o${k}"></div></div>`;
+  stage(`<div class="duel">${half(1,n2)}${half(0,n1)}</div>`);
+  const showAns=()=>[0,1].forEach(j=>[...$('o'+j).children].forEach(x=>{if(x.textContent===ar(q.ans))x.classList.add('ok')}));
+  const next=()=>{if(!alive(my))return;q=newQ();done=false;locked=[false,false];const opts=options(q.ans,q.a,q.b);
+    [0,1].forEach(k=>{$('h'+k).classList.remove('lock');$('q'+k).textContent=`${ar(q.a)} × ${ar(q.b)}`;const box=$('o'+k);box.innerHTML='';
+      shuffle([...opts]).forEach(v=>{const b=document.createElement('button');b.className='opt';b.textContent=ar(v);b.onclick=()=>tap(k,v,b);box.appendChild(b)})})};
+  const tap=(k,v,b)=>{if(done||locked[k]||!alive(my))return;
+    if(v===q.ans){done=true;sc[k]++;$('s'+k).textContent=ar(sc[k]);sOk();showAns();
+      if(sc[k]>=WIN)setTimeout(()=>{if(alive(my))finish({key:'duel',score:0,board:false,win:true,xp:10,
+        title:`🏆 فاز ${esc(k?n2:n1)}!`,msg:`${esc(n1)} ${ar(sc[0])} – ${ar(sc[1])} ${esc(n2)}`,
+        again:()=>{gid++;gDuel(n1,n2)},againTxt:'⚔️ مبارزة جديدة'})},700);
+      else setTimeout(next,800)}
+    else{b.classList.add('bad');locked[k]=true;$('h'+k).classList.add('lock');sBad();
+      if(locked[0]&&locked[1]){done=true;showAns();setTimeout(next,1300)}}};
+  next()}
+
+/* ================= ٦) لوحة القيادة (كتابة الناتج) ================= */
+let keyHandler=null;
+document.addEventListener('keydown',e=>{if(keyHandler)keyHandler(e)});
+function gKey(){const my=gid;let score=0,time=60,combo=0,q,typed='',lock=false;
+  stage(`<div class="hud"><span class="pill">⏱️ <b id="t">${ar(60)}</b></span><span class="pill">⭐ <b id="sc">${ar(0)}</b></span><span class="pill">🔥 <b id="cb">${ar(0)}</b></span></div>
+  <div class="q" id="q"></div><div class="screen" id="scr"></div><div class="keys" id="keys"></div>`);
+  const upd=()=>{$('sc').textContent=ar(score);$('cb').textContent=ar(combo);$('t').textContent=ar(time)};
+  const show=()=>{$('scr').textContent=typed?ar(typed):'؟'};
+  const next=()=>{q=newQ();typed='';$('q').textContent=`${ar(q.a)} × ${ar(q.b)} =`;show()};
+  const check=force=>{const ans=String(q.ans),s=$('scr');
+    if(typed===ans){lock=true;combo++;score+=10+Math.min(combo-1,5)*2;sOk();upd();s.style.color='var(--green)';
+      setTimeout(()=>{if(!alive(my))return;s.style.color='';lock=false;next()},250)}
+    else if(force||typed.length>=ans.length){lock=true;combo=0;sBad();upd();s.classList.add('bad');s.textContent=ar(ans);s.style.color='var(--green)';
+      setTimeout(()=>{if(!alive(my))return;s.classList.remove('bad');s.style.color='';lock=false;next()},1100)}};
+  const press=k=>{if(!alive(my)||lock)return;beep(500,.04,'sine',0,.08);
+    if(k==='⌫'){typed=typed.slice(0,-1);show();return}
+    if(k==='✔'){if(typed)check(true);return}
+    if(typed.length>=3)return;typed+=k;show();check(false)};
+  ['1','2','3','4','5','6','7','8','9','⌫','0','✔'].forEach(k=>{const b=document.createElement('button');b.className='key'+(/\d/.test(k)?'':' fn');
+    b.textContent=/\d/.test(k)?ar(k):k;b.onclick=()=>press(k);$('keys').appendChild(b)});
+  keyHandler=e=>{if(!alive(my)){keyHandler=null;return}
+    if(/^[0-9]$/.test(e.key))press(e.key);else if(e.key==='Backspace')press('⌫');else if(e.key==='Enter')press('✔')};
+  next();upd();
+  timerId=setInterval(()=>{if(!alive(my))return stopTimer();time--;upd();
+    if(time<=0)finish({key:'key',score,board:true,win:score>=150,xp:Math.round(score/5),title:'انتهى الوقت! ⏰',
+      msg:`كتبت الإجابات بنفسك وجمعت ${ar(score)} نقطة`,again:()=>startGame('key')})},1000)}
+
+/* ================= ٧) أيّهما أكبر؟ ================= */
+function gCmp(){const my=gid;let score=0,time=45,combo=0,lock=false,L,R;
+  stage(`<div class="hud"><span class="pill">⏱️ <b id="t">${ar(45)}</b></span><span class="pill">⭐ <b id="sc">${ar(0)}</b></span><span class="pill">🔥 <b id="cb">${ar(0)}</b></span></div>
+  <p class="target">أيّهما ناتجه <b>أكبر</b>؟ 🤔</p>
+  <div class="vs"><button class="vcard" id="v0"></button><span class="mid">أم</span><button class="vcard" id="v1"></button></div>
+  <p class="reveal" id="rv"></p>`);
+  const upd=()=>{$('sc').textContent=ar(score);$('cb').textContent=ar(combo);$('t').textContent=ar(Math.max(0,time))};
+  const mk=()=>{const a=pick([6,7,8,9,10]),b=rnd(2,10);return{a,b,p:a*b}};
+  const next=()=>{L=mk();let g=0;do{R=mk()}while((R.p===L.p||Math.abs(R.p-L.p)>20)&&g++<200);if(R.p===L.p)R={a:L.a,b:L.b+1,p:L.a*(L.b+1)};
+    [L,R].forEach((x,i)=>{const v=$('v'+i);v.className='vcard';v.textContent=`${ar(x.a)} × ${ar(x.b)}`});$('rv').textContent='';lock=false};
+  const pickSide=i=>{if(lock||!alive(my))return;lock=true;const big=L.p>R.p?0:1,ok=i===big;
+    $('v'+big).classList.add('ok');if(!ok)$('v'+i).classList.add('bad');
+    $('rv').textContent=`${ar(L.a)} × ${ar(L.b)} = ${ar(L.p)}     |     ${ar(R.a)} × ${ar(R.b)} = ${ar(R.p)}`;
+    if(ok){combo++;score+=10+Math.min(combo-1,5)*2;sOk()}else{combo=0;time-=3;sBad()}
+    upd();setTimeout(()=>{if(alive(my))next()},ok?700:1500)};
+  $('v0').onclick=()=>pickSide(0);$('v1').onclick=()=>pickSide(1);
+  next();upd();
+  timerId=setInterval(()=>{if(!alive(my))return stopTimer();time--;upd();
+    if(time<=0)finish({key:'cmp',score,board:true,win:score>=120,xp:Math.round(score/5),title:'انتهى الوقت! ⏰',
+      msg:`قارنت بذكاء وجمعت ${ar(score)} نقطة`,again:()=>startGame('cmp')})},1000)}
+
+/* ================= ٨) بنغو الفضاء ================= */
+function gBingo(){const my=gid,T=[6,7,8,9,10],t0=Date.now();let lives=3,mistakes=0,cur,lock=false;
+  const card=[],used=new Set();while(card.length<9){const a=pick(T),b=rnd(2,10),p=a*b;if(!used.has(p)){used.add(p);card.push(p)}}
+  const marked=new Array(9).fill(false);
+  const LINES=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+  stage(`<div class="hud"><span class="pill" id="lv"></span><span class="pill">⏱️ <b id="el">${ar(0)}</b> ث</span></div>
+  <div class="call"><div class="small">📡 النداء الفضائي:</div><div class="q" id="q"></div></div>
+  <div class="bingo" id="bg"></div>
+  <button class="btn alt wide" id="none">❌ الناتج ليس في بطاقتي</button><p class="reveal" id="rv"></p>`);
+  const upd=()=>$('lv').textContent='❤️'.repeat(lives)+'🖤'.repeat(3-lives);
+  const end=win=>{const secs=Math.round((Date.now()-t0)/1000);
+    finish({key:'bingo',score:win?Math.max(10,150-secs-mistakes*10):0,board:true,win,xp:win?25:5,
+      title:win?'بنغو! 🎉':'نفدت القلوب 💔',msg:win?`أكملت صفًّا في ${ar(secs)} ثانية`:'جرّب مرة أخرى وركّز في كل نداء',again:()=>startGame('bingo')})};
+  const mistake=msg=>{lives--;mistakes++;sBad();upd();$('rv').textContent=msg;
+    if(lives<=0)setTimeout(()=>{if(alive(my))end(false)},1300);else setTimeout(()=>{if(alive(my))next()},1500)};
+  const next=()=>{lock=false;$('rv').textContent='';
+    if(Math.random()<.7){const p=pick(card.filter((x,i)=>!marked[i]));const fs=T.filter(a=>p%a===0&&p/a<=10).map(a=>[a,p/a]);const[a,b]=pick(fs);cur={a,b,p,on:true}}
+    else{let a,b;do{a=pick(T);b=rnd(2,10)}while(used.has(a*b));cur={a,b,p:a*b,on:false}}
+    $('q').textContent=Math.random()<.5?`${ar(cur.a)} × ${ar(cur.b)}`:`${ar(cur.b)} × ${ar(cur.a)}`};
+  const cells=card.map((p,i)=>{const c=document.createElement('button');c.className='bcell';c.textContent=ar(p);
+    c.onclick=()=>{if(lock||marked[i]||!alive(my))return;lock=true;
+      if(cur.on&&p===cur.p){marked[i]=true;c.classList.add('on');sOk();
+        const line=LINES.find(l=>l.every(j=>marked[j]));
+        if(line){line.forEach(j=>cells[j].classList.add('win'));sWin();setTimeout(()=>{if(alive(my))end(true)},900)}
+        else setTimeout(()=>{if(alive(my))next()},400)}
+      else{c.classList.add('bad');setTimeout(()=>c.classList.remove('bad'),500);
+        mistake(`${ar(cur.a)} × ${ar(cur.b)} = ${ar(cur.p)}`+(cur.on?'':' (ليس في بطاقتك)'))}};
+    $('bg').appendChild(c);return c});
+  $('none').onclick=()=>{if(lock||!alive(my))return;lock=true;
+    if(!cur.on){sOk();$('rv').textContent='صحيح! ليس في بطاقتك ✔️';setTimeout(()=>{if(alive(my))next()},700)}
+    else{const i=card.indexOf(cur.p);cells[i].classList.add('win');setTimeout(()=>cells[i].classList.remove('win'),1400);
+      mistake(`${ar(cur.a)} × ${ar(cur.b)} = ${ar(cur.p)} وهو موجود في بطاقتك!`)}};
+  upd();next();
+  timerId=setInterval(()=>{if(!alive(my))return stopTimer();$('el').textContent=ar(Math.round((Date.now()-t0)/1000))},1000)}
+
 /* ================= النهاية ================= */
 function finish(o){stopTimer();gid++;const before=rankOf(S.xp);S.xp+=o.xp;const after=rankOf(S.xp);let rec=false,place=0;
   if(o.board&&o.score>0){const b=S.boards[o.key]||[];const top=b.length?b[0].s:0;b.push({n:S.name,s:o.score});b.sort((x,y)=>y.s-x.s);
     S.boards[o.key]=b.slice(0,5);rec=o.score>top&&o.score>0;place=S.boards[o.key].findIndex(r=>r.s===o.score&&r.n===S.name)+1}
   save();renderHud();
   stage(`<div class="end"><div class="big">${o.win?'🏆':'💪'}</div><h2>${o.title}</h2><p>${o.msg}</p>
-    ${o.board?`<p>النتيجة: <b style="color:var(--yellow)">${ar(o.score)}</b></p>`:''}
+    ${o.board&&o.score>0?`<p>النتيجة: <b style="color:var(--yellow)">${ar(o.score)}</b></p>`:''}
     <p class="earn">+${ar(o.xp)} ⚡ نقاط خبرة</p>
     ${rec?'<p class="up">🥇 رقم قياسي جديد في لوحة الأبطال!</p>':place?`<p class="up">دخلت لوحة الأبطال في المركز ${ar(place)} 🏅</p>`:''}
     ${after>before?`<p class="up" style="font-size:22px">🎖️ ترقية! أصبحت ${RANKS[after][1]} ${RANKS[after][2]}</p>`:''}
@@ -338,7 +487,7 @@ function confetti(){const em=['⭐','🌟','✨','🚀','🪐','🏆'];
     document.body.appendChild(s);setTimeout(()=>s.remove(),4300)}}
 
 /* ================= لوحة الأبطال ================= */
-const BOARD_NAMES={ast:'☄️ الكويكبات',race:'🏁 السباق',hunt:'🎯 المضاعفات'};
+const BOARD_NAMES={ast:'☄️ الكويكبات',race:'🏁 السباق',hunt:'🎯 المضاعفات',key:'🔢 لوحة القيادة',cmp:'⚖️ أيّهما أكبر',bingo:'📡 البنغو'};
 function showBoard(k){stopTimer();gid++;$('menu').hidden=true;$('game').hidden=false;window.scrollTo(0,0);
   const b=S.boards[k]||[],medal=['🥇','🥈','🥉','🏅','🏅'];
   stage(`<div class="tabs">${Object.keys(BOARD_NAMES).map(x=>`<button class="tab ${x===k?'on':''}" onclick="showBoard('${x}')">${BOARD_NAMES[x]}</button>`).join('')}</div>
@@ -346,7 +495,7 @@ function showBoard(k){stopTimer();gid++;$('menu').hidden=true;$('game').hidden=f
     <p class="small" style="text-align:center;margin-top:12px">تنافس مع إخوتك وأصدقائك على نفس الجهاز 💪</p>`)}
 
 /* ================= التنقل ================= */
-const GAMES={ast:gAst,boss:gBossMenu,race:gRaceMenu,hunt:gHunt};
+const GAMES={ast:gAst,boss:gBossMenu,race:gRaceMenu,hunt:gHunt,duel:gDuelSetup,key:gKey,cmp:gCmp,bingo:gBingo};
 function startGame(k){if(!S.name){$('note').textContent='اكتب اسمك أولًا لتدخل الساحة ✍️';$('nameIn').focus();return}
   stopTimer();gid++;$('menu').hidden=true;$('game').hidden=false;window.scrollTo(0,0);GAMES[k]()}
 function showMenu(){stopTimer();gid++;$('game').hidden=true;$('menu').hidden=false;renderHud()}
